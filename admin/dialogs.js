@@ -106,7 +106,7 @@ export function entry(page, r, s) {
       body += '<p class="callout">会员已停用，恢复账号后再核验。</p>'
     } else if (r.status === 'pending') {
       body +=
-        '<p class="callout">先通过企业公开登记资料和独立联系方式核对注册号、名称及申请人身份，再授予认证标识。</p>'
+        '<p class="callout">这是虚构申请，可直接体验核验和反馈流程。请勿使用真实证照或联系方式。</p>'
       ops = action('rejected', '驳回', true) + action('approved', '核验通过')
     } else if (r.status === 'approved') ops = action('revoked', '撤销认证', true)
   } else if (page === 'appeals') {
@@ -195,7 +195,7 @@ export function confirmAction(page, r, to, label, demo) {
     active: '恢复后会员可登录，此前审核通过的发布将重新可见。',
     approved:
       page === 'verifications'
-        ? '确认已完成线下核验。会员的企业名片将显示认证标识。'
+        ? '确认通过示例申请，会员的企业名片将显示认证标识。'
         : '通过后，前台会按该发布的业务状态展示内容。',
     revoked: '认证标识将立刻移除，会员可以重新申请。',
     hidden: '隐藏后将停止公开展示，历史记录保留。',

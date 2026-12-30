@@ -374,7 +374,7 @@
 @media (max-width: 760px) {
   .msg-shell {
     display: flex;
-    min-height: 410px;
+    min-height: 350px;
     height: calc(100dvh - 146px - var(--demo-height, 38px));
     border-radius: 12px;
   }

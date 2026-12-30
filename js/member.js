@@ -136,10 +136,10 @@ function verificationDesk() {
   const approved = state === 'approved'
   const label = verificationStatus[state] || '未认证'
   const hint = applying
-    ? '申请已提交，平台将人工核实企业信息。请保持联系方式畅通。'
+    ? '已提交示例申请。进入运营后台，选择平台负责人或运营专员，在「企业核验」处理这份申请。'
     : approved
-      ? '认证标识已在商务名片和发布详情中显示。更改公司名称后需要重新申请。'
-      : '提交登记信息后，平台会人工核实。通过后，你的商务名片和发布详情将显示企业认证标识。'
+      ? '商务名片和发布详情已显示示例认证标识。'
+      : '提交一份虚构企业的示例申请。审核通过后，商务名片和发布详情会显示认证标识。'
   const main = `<div class="member-section">
     <div class="member-line"><span class="member-symbol">${icon(approved ? 'ShieldCheck' : 'Building2', 25)}</span>
       <div><h3>${esc(s.me.company)}</h3><span class="member-tag ${state || 'off'}">${label}</span></div></div>

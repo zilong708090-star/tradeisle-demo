@@ -68,7 +68,7 @@ export const active = (kind) =>
   )
 export const verified = (u, compact = false) =>
   u?.verified && u.accountState === 'active'
-    ? `<span class="enterprise-badge${compact ? ' compact' : ''}" title="企业已通过平台人工认证" aria-label="企业已认证">${icon('ShieldCheck', compact ? 16 : 15)}${compact ? '' : '企业已认证'}</span>`
+    ? `<span class="enterprise-badge${compact ? ' compact' : ''}" title="企业认证示例" aria-label="企业已认证">${icon('ShieldCheck', compact ? 16 : 15)}${compact ? '' : '企业已认证'}</span>`
     : ''
 export const options = (opts, val) =>
   opts.map((x) => `<option ${val === x ? 'selected' : ''} value="${esc(x)}">${esc(x)}</option>`).join('')
