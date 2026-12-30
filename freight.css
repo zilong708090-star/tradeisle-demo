@@ -1,0 +1,277 @@
+.freight-term {
+  margin: 12px 0 0;
+  font-size: 13px;
+  color: #526882;
+}
+.freight-term b {
+  color: var(--ink);
+  margin-left: 6px;
+}
+.freight-bids .sec-head {
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.freight-bids .user-line {
+  min-width: 0;
+}
+.freight-bids .bid-data {
+  overflow-wrap: anywhere;
+}
+.fee-details {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px 16px;
+  margin: 14px 0 0;
+  color: #344961;
+  font-size: 13px;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+.fee-details > div {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.fee-details span {
+  color: #62758d;
+  white-space: nowrap;
+}
+.fee-details > div:nth-child(n + 3) {
+  grid-column: 1/-1;
+  display: grid;
+  grid-template-columns: auto 1fr;
+}
+.freight-bids .bid .prose {
+  color: #5d7089;
+  margin: 10px 0 0;
+  line-height: 1.65;
+  font-size: 13px;
+}
+.freight-bids .bid-title > .pill {
+  flex-shrink: 0;
+}
+.freight-history {
+  margin-top: 14px;
+}
+.freight-history summary {
+  cursor: pointer;
+  font-weight: 500;
+  color: #526882;
+  padding: 10px 0;
+  font-size: 14px;
+}
+.freight-history summary:hover {
+  color: var(--blue);
+}
+.freight-expiry,
+.fee-warning,
+.bid-data small.fee-warning,
+.quote-index p.fee-warning {
+  color: #9b5200;
+}
+.freight-expiry,
+.pill.fee-warning {
+  background: #fff5de;
+}
+.freight-expiry {
+  padding: 10px 14px;
+  border-radius: 8px;
+  margin: 8px 0 12px;
+  font-size: 13px;
+  line-height: 1.65;
+}
+.fee-details .fee-warning {
+  font-size: 12px;
+}
+.freight-entry {
+  overflow-wrap: anywhere;
+}
+.freight-entry .route {
+  max-width: 100%;
+}
+@media (max-width: 600px) {
+  .fee-details,
+  .narrow .fee-details {
+    grid-template-columns: 1fr;
+    gap: 5px;
+  }
+  .freight-bids .bid-title {
+    gap: 6px;
+  }
+  .freight-bids .bid-title .user-line small {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .freight-bids .bid-data {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .quote-index.freight-entry {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px;
+  }
+  .quote-index.freight-entry > div:first-child {
+    grid-column: 1/-1;
+  }
+  .freight-entry > span {
+    justify-self: end;
+  }
+}
+.narrow .fee-details {
+  grid-template-columns: 1fr;
+}
+.compare-panel {
+  margin: 12px 0 0;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  overflow: hidden;
+}
+.compare-panel table {
+  border-collapse: collapse;
+  table-layout: fixed;
+  width: 100%;
+  font-size: 13px;
+}
+.compare-panel th,
+.compare-panel td {
+  text-align: left;
+  padding: 9px 13px;
+  overflow-wrap: anywhere;
+}
+.compare-panel td {
+  border-top: 1px solid var(--line);
+  font-variant-numeric: tabular-nums;
+}
+.compare-panel th {
+  color: #526882;
+  background: #f4f7fc;
+  font-weight: 500;
+}
+.compare-panel th:first-child {
+  width: 38%;
+}
+.compare-panel th:last-child {
+  width: 28%;
+}
+.compare-panel small,
+.compare-panel b {
+  display: block;
+  font-weight: 500;
+}
+.compare-panel small {
+  font-size: 12px;
+  color: #5e7087;
+  margin-top: 3px;
+}
+.compare-panel .freight-best {
+  color: #04745d;
+  font-weight: 600;
+}
+.compare-panel p {
+  color: #576888;
+  background: #f4f7fc;
+  padding: 9px 13px;
+  font-size: 12px;
+  line-height: 1.6;
+}
+@media (max-width: 520px) {
+  .compare-panel th,
+  .compare-panel td {
+    padding: 7px 5px;
+    font-size: 12px;
+  }
+  .compare-panel th:first-child {
+    width: 35%;
+  }
+  .compare-panel th:last-child {
+    width: 32%;
+  }
+  .compare-panel p {
+    padding: 8px;
+  }
+}
+.manual-shipping {
+  padding: 16px;
+  border: 1px solid #c3dafa;
+  border-radius: 12px;
+  background: #f7faff;
+  overflow-wrap: anywhere;
+}
+.manual-shipping header,
+.manual-shipping form > div,
+.shipping-timeline li > div {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-wrap: wrap;
+}
+.manual-shipping header {
+  color: var(--blue);
+}
+.manual-shipping header h3 {
+  font-size: 16px;
+  color: var(--ink);
+  margin: 0;
+  flex: 1;
+}
+.manual-shipping > p,
+.manual-shipping small,
+.shipping-timeline time,
+.shipping-timeline span {
+  font-size: 12px;
+  line-height: 1.65;
+  color: #566c86;
+}
+.manual-shipping > p {
+  margin: 8px 0;
+}
+.shipping-timeline {
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.shipping-timeline li {
+  border-left: 2px solid #c7dcf9;
+  margin: 0 0 0 4px;
+  padding: 0 0 14px 16px;
+  position: relative;
+  font-size: 13px;
+}
+.shipping-timeline li:last-child {
+  border-left-color: transparent;
+}
+.shipping-timeline li:before {
+  content: '';
+  width: 9px;
+  height: 9px;
+  background: var(--blue);
+  border-radius: 50%;
+  left: -5.5px;
+  top: 5px;
+  position: absolute;
+}
+.shipping-timeline li > div,
+.manual-shipping form > div {
+  justify-content: space-between;
+}
+.shipping-timeline li p {
+  margin: 5px 0 0;
+  white-space: pre-wrap;
+  line-height: 1.6;
+}
+.manual-shipping form {
+  font-size: 13px;
+}
+.manual-shipping form textarea {
+  margin: 6px 0;
+  display: block;
+}
+.manual-shipping form .btn {
+  margin-left: auto;
+}
+.manual-shipping .shipping-hint {
+  color: #096c5d;
+  margin: 2px 0 0;
+}

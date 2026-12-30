@@ -1,0 +1,223 @@
+.offer-info,
+.offer-terms,
+.offer-deadline {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #60728b;
+  font-size: 13px;
+  flex-wrap: wrap;
+}
+.offer-info {
+  justify-content: space-between;
+  margin: -1px 0 13px;
+}
+.offer-info .text-link {
+  gap: 2px;
+}
+.offer-deadline {
+  margin-top: 16px;
+  line-height: 1.7;
+}
+.offer-section .sec-head {
+  flex-wrap: wrap;
+}
+.offer-card .user-line {
+  flex: 1;
+  min-width: 0;
+}
+.offer-values {
+  display: grid;
+  grid-template-columns: 1.4fr 0.75fr 1fr;
+  gap: 12px;
+  padding: 12px 16px;
+  background: #f5f8fc;
+  border-radius: 10px;
+  margin-top: 16px;
+  overflow-wrap: anywhere;
+}
+.offer-values small {
+  display: block;
+  color: #667791;
+  font-size: 12px;
+  margin-bottom: 4px;
+}
+.offer-values b {
+  font-size: 15px;
+}
+.offer-values div:first-child b {
+  color: var(--blue);
+  font-size: 16px;
+}
+.offer-values em {
+  margin-left: 7px;
+  font-style: normal;
+  display: inline-block;
+  font-size: 12px;
+  color: #007760;
+}
+.offer-terms {
+  gap: 8px 26px;
+  margin: 14px 0 3px;
+  overflow-wrap: anywhere;
+}
+.offer-terms b {
+  font-weight: 500;
+  color: #334461;
+}
+.offer-index p {
+  color: var(--muted);
+  margin-top: 4px;
+  font-size: 13px;
+}
+.offer-index > div:nth-child(2) {
+  text-align: right;
+  flex: 0 0 25%;
+  overflow-wrap: anywhere;
+}
+.offer-index h3 {
+  font-size: 15px;
+}
+.offer-index .pill {
+  width: 100px;
+}
+.offer-section .callout {
+  margin-bottom: 14px;
+}
+.desk-sub + .empty {
+  padding: 24px 12px;
+}
+.offer-summary {
+  border: 1px solid #e3eaf3;
+  border-radius: 10px;
+  overflow: hidden;
+  font-size: 13px;
+}
+.offer-summary > div,
+.offer-summary button {
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 54px 24px;
+  gap: 10px;
+  text-align: left;
+  padding: 10px 12px;
+  width: 100%;
+}
+.offer-summary > div {
+  background: #f5f8fc;
+  color: #677993;
+}
+.offer-summary button {
+  border-top: 1px solid var(--line);
+}
+.offer-summary button:hover {
+  color: var(--blue);
+  background: #f6faff;
+}
+.offer-summary .ic {
+  color: #7488a2;
+}
+.offer-summary .best {
+  color: #007560;
+  font-weight: 600;
+}
+.offer-card:focus {
+  outline: 2px solid #73afff;
+  outline-offset: 2px;
+}
+.offer-summary .ellipsis {
+  display: block;
+}
+.offer-summary small {
+  display: block;
+  color: #6b7b92;
+  font-size: 12px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+@media (max-width: 560px) {
+  .offer-summary > div,
+  .offer-summary button {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 35px 15px;
+    gap: 6px;
+    padding: 9px 7px;
+    font-size: 12px;
+  }
+  .offer-summary small {
+    font-size: 11px;
+  }
+}
+@media (max-width: 860px) {
+  .desk-side hr {
+    display: block;
+    border: none;
+    height: 0;
+    margin: 0;
+    flex: 0 0 100%;
+  }
+  .desk-side {
+    row-gap: 7px;
+  }
+  .desk-side .pop-item {
+    padding: 8px 0;
+  }
+
+  .desk-side .pop-item:nth-of-type(-n + 4) {
+    width: 25%;
+    font-size: 13px;
+    gap: 4px;
+  }
+  .desk-side .pop-item:nth-of-type(n + 5) {
+    width: 33.333%;
+  }
+}
+@media (max-width: 560px) {
+  .offer-values {
+    grid-template-columns: 1fr 1fr;
+    padding: 12px;
+    gap: 10px;
+  }
+  .offer-values div:first-child {
+    grid-column: 1/-1;
+  }
+  .offer-card .bid-title {
+    gap: 8px;
+  }
+  .offer-card .btn {
+    padding: 0 10px;
+    font-size: 12px;
+  }
+  .offer-card .actions {
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .offer-card .user-line > .ic {
+    display: none;
+  }
+  .offer-index {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px;
+  }
+  .offer-index > div:nth-child(2) {
+    grid-column: 1;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-align: left;
+    flex-wrap: wrap;
+  }
+  .offer-index > div:nth-child(2) p {
+    margin: 0;
+  }
+  .offer-index > :last-child {
+    grid-column: 2;
+    grid-row: 1/3;
+  }
+  .offer-index .pill {
+    width: auto;
+  }
+  .desk-side .pop-item svg {
+    display: none;
+  }
+}

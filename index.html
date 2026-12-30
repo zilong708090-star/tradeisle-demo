@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'" />
+    <meta name="referrer" content="no-referrer" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta
+      name="description"
+      content="贸屿 TradeIsle，发布产品与采购需求、比较国际物流报价、与外贸同行交流。" />
+    <meta name="robots" content="noindex,nofollow" />
+    <title>演示版 · 贸屿 TradeIsle · 外贸协作平台</title>
+    <link rel="icon" href="./assets/mark.svg" />
+    <link rel="preload" as="image" href="./assets/sea.jpg" />
+    <link rel="stylesheet" href="./style.css" />
+    <link rel="stylesheet" href="./messages.css" />
+    <link rel="stylesheet" href="./mobile.css" />
+    <link rel="stylesheet" href="./member.css" />
+    <script type="module" src="./start.js"></script>
+    <link rel="stylesheet" href="./offers.css" />
+    <link rel="stylesheet" href="./freight.css" />
+    <link rel="stylesheet" href="./tickets.css" />
+  </head>
+  <body>
+    <header id="head"></header>
+    <div class="demo-ribbon"><div class="demo-ribbon-inner"><span><strong>演示版</strong> · 数据只存在此浏览器，请勿填写真实资料</span><div><button type="button" data-act="switch">切换身份</button><a href="./admin/">运营后台</a><button type="button" data-pages-reset>重置演示</button></div></div></div>
+    <main id="main" class="wrap"><div class="boot">正在加载贸屿…</div></main>
+    <footer id="foot" class="wrap"></footer>
+    <div id="mobnav"></div>
+    <dialog id="modal" aria-labelledby="dialog-title"></dialog>
+    <div id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>

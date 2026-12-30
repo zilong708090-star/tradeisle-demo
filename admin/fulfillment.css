@@ -1,0 +1,65 @@
+.shipping-panel {
+  padding: 14px 18px;
+  margin-bottom: var(--gap);
+}
+.shipping-panel > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+}
+.shipping-panel h3 {
+  margin-right: 10px;
+}
+.shipping-panel .hint {
+  font-size: 12px;
+  margin: 8px 0 0;
+}
+.shipping-panel .tab b {
+  margin-left: 4px;
+  font-variant-numeric: tabular-nums;
+}
+.shipping-panel [data-id='shippingStale'] b,
+.follow-date.shipping-overdue {
+  color: #a35909;
+}
+.shipping-reminder,
+.shipping-sent {
+  margin: 16px 0;
+  background: #f6f9ff;
+  padding: 14px 16px;
+  border: 1px solid #e0eafd;
+  border-radius: 10px;
+}
+.shipping-reminder summary {
+  cursor: pointer;
+  font-weight: 500;
+}
+.shipping-reminder summary span {
+  color: var(--blue);
+  float: right;
+  font-size: 13px;
+}
+.shipping-reminder form {
+  margin-top: 14px;
+  gap: 12px;
+}
+.shipping-reminder :is(.callout, .hint) {
+  margin: 0;
+}
+.shipping-reminder label {
+  cursor: pointer;
+  font-size: 13px;
+}
+.shipping-reminder input {
+  vertical-align: -1px;
+  accent-color: var(--blue);
+}
+@media (max-width: 700px) {
+  .shipping-panel h3 {
+    width: 100%;
+  }
+  .shipping-panel .tab {
+    padding: 6px 8px;
+  }
+}

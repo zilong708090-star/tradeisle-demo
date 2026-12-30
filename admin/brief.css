@@ -1,0 +1,224 @@
+.modal.brief-dialog {
+  width: min(1080px, calc(100vw - 36px));
+}
+.brief-toolbar,
+.brief-range,
+.brief-days,
+.brief-groups {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.brief-toolbar,
+.brief-range {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.brief-days {
+  background: #f0f4fa;
+  border-radius: 10px;
+  padding: 4px;
+  gap: 2px;
+}
+.brief-days button,
+.brief-groups span {
+  border-radius: 7px;
+  font-size: 13px;
+  padding: 7px 15px;
+  color: #536681;
+  font-weight: 500;
+}
+.brief-days button:hover {
+  color: var(--blue);
+}
+.brief-days [aria-pressed='true'] {
+  color: var(--blue);
+  background: white;
+  box-shadow: 0 1px 4px #2037541a;
+}
+.brief-range {
+  margin: 15px 0 12px;
+  color: #2b4264;
+  font-size: 14px;
+  font-weight: 500;
+}
+.brief-range span {
+  font-weight: 400;
+  font-size: 13px;
+  color: var(--muted);
+}
+.brief-groups {
+  display: none;
+}
+.brief-scroll {
+  overflow: auto;
+  max-height: 49dvh;
+  border: 1px solid #e2eaf6;
+  border-radius: 12px;
+}
+.brief-scroll table {
+  display: table;
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  text-align: center;
+  table-layout: fixed;
+  font-variant-numeric: tabular-nums;
+}
+.brief-scroll thead {
+  display: table-header-group;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+.brief-scroll tbody {
+  display: table-row-group;
+}
+.brief-scroll tr {
+  display: table-row;
+  position: static;
+  padding: 0;
+  border: 0;
+}
+.brief-scroll tr :is(td, th) {
+  display: table-cell;
+  position: static;
+  margin: 0;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  padding: 9px 5px;
+  text-align: center;
+  width: auto;
+  height: auto;
+  min-height: 0;
+  white-space: nowrap;
+  background: white;
+  font-size: 13px;
+  line-height: 1.55;
+  color: #465974;
+}
+.brief-scroll tr th:first-child {
+  width: 112px;
+}
+.brief-scroll tr td::before {
+  content: none;
+}
+.brief-scroll thead th {
+  background: #f6f9fd;
+  color: #627492;
+}
+.brief-scroll thead tr:last-child :is(th, td) {
+  background: #ebf3ff;
+  color: #195fcd;
+  font-weight: 600;
+  font-size: 14px;
+}
+.brief-scroll tbody tr:hover :is(th, td) {
+  background: #f4f8ff;
+}
+.brief-scroll tbody tr:last-child :is(th, td) {
+  border: 0;
+}
+.brief-rules {
+  margin-top: 16px;
+  font-size: 12px;
+  line-height: 1.8;
+  color: #627591;
+}
+.brief-rules b {
+  color: #324663;
+  font-size: 13px;
+}
+@media (max-width: 900px) {
+  .brief-groups {
+    display: flex;
+    margin-bottom: 10px;
+  }
+  .brief-groups label {
+    flex: 1;
+    position: relative;
+    cursor: pointer;
+  }
+  .brief-groups input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+  }
+  .brief-groups span {
+    display: block;
+    text-align: center;
+    padding: 6px 4px;
+  }
+  .brief-groups input:focus-visible + span {
+    outline: 2px solid var(--blue);
+  }
+  .brief-groups input:checked + span {
+    color: var(--blue);
+    background: var(--soft);
+  }
+  .brief-dialog:has(input[value='0']:checked) [data-bgroup]:not([data-bgroup='0']),
+  .brief-dialog:has(input[value='1']:checked) [data-bgroup]:not([data-bgroup='1']),
+  .brief-dialog:has(input[value='2']:checked) [data-bgroup]:not([data-bgroup='2']),
+  .brief-dialog:has(input[value='3']:checked) [data-bgroup]:not([data-bgroup='3']) {
+    display: none;
+  }
+}
+@media (max-width: 620px) {
+  .modal.brief-dialog {
+    width: 100vw;
+    max-height: 100dvh;
+  }
+  .brief-dialog .modal-body {
+    padding: 15px;
+  }
+  .brief-range {
+    gap: 2px;
+    margin-top: 10px;
+  }
+  .brief-range span {
+    width: 100%;
+  }
+  .brief-toolbar .btn {
+    padding: 0 8px;
+    height: 36px;
+    font-size: 13px;
+  }
+  .brief-days button {
+    padding: 6px 9px;
+    font-size: 12px;
+  }
+  .brief-scroll tr th:first-child {
+    width: 88px;
+  }
+  .brief-scroll tr :is(td, th) {
+    padding: 8px 2px;
+    font-size: 12px;
+  }
+  .title:has([data-op='brief']) {
+    position: relative;
+    display: block;
+  }
+  .title:has([data-op='brief']) > div:first-child span {
+    line-height: 1.6;
+    padding-top: 3px;
+  }
+  .title:has([data-op='brief']) > div:last-child {
+    position: absolute;
+    top: 0;
+    right: 0;
+    gap: 5px;
+  }
+  .title:has([data-op='brief']) .btn {
+    padding: 0 9px;
+    font-size: 13px;
+  }
+}
+@media (max-width: 370px) {
+  .title:has([data-op='brief']) .btn svg {
+    display: none;
+  }
+  .brief-days button {
+    padding: 6px;
+  }
+}
