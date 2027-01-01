@@ -1,7 +1,7 @@
 // One outstanding read per page. The timeout is for background reads only.
 // Explicit actions still use their own request and are never replayed here.
 export function startPolling(
-  { every, run, onError, onOffline, timeout = 15000 },
+  { every, run, onError, onOffline, timeout = 15000, localOnly = false },
   { win = window, doc = document, random = Math.random } = {},
 ) {
   let timer,
@@ -9,7 +9,8 @@ export function startPolling(
     pending = false,
     failures = 0,
     stopped = false
-  let offline = win.navigator?.onLine === false
+  // Already loaded Pages demos synchronize through IndexedDB without a connection.
+  let offline = !localOnly && win.navigator?.onLine === false
   const paused = () => stopped || doc.hidden || offline
   function clear() {
     win.clearTimeout(timer)
@@ -93,8 +94,10 @@ export function startPolling(
     win.removeEventListener('pageshow', restored)
   }
   doc.addEventListener('visibilitychange', visibility)
-  win.addEventListener('offline', disconnected)
-  win.addEventListener('online', connected)
+  if (!localOnly) {
+    win.addEventListener('offline', disconnected)
+    win.addEventListener('online', connected)
+  }
   win.addEventListener('pageshow', restored)
   if (offline) onOffline?.()
   schedule()

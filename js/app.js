@@ -867,6 +867,31 @@ async function poll(signal) {
     close()
     Object.assign(s, data)
     render(true)
+    if (!s.me) toast('当前身份已失效，请重新选择账号或联系平台。', true)
+    return
+  }
+  // Identity and company changes can arrive without a new listing revision.
+  if (modal.open && $('.demo-list', modal)) {
+    if (JSON.stringify(s.demoUsers) !== JSON.stringify(data.demoUsers)) {
+      Object.assign(s, data)
+      render()
+      show(switcher(), 0, true)
+    }
+    return
+  }
+  const profileId = Number($('.business', modal)?.dataset.profileId)
+  if (modal.open && profileId) {
+    const profileState = (state) =>
+      JSON.stringify([
+        state.users.find((u) => u.id === profileId),
+        state.listings.filter((l) => l.authorId === profileId),
+        state.today,
+      ])
+    if (profileState(s) !== profileState(data)) {
+      Object.assign(s, data)
+      render()
+      show(profileCard(user(profileId)), 0, true)
+    }
     return
   }
   const publishing = $('[data-form=listing]', modal)
@@ -897,8 +922,13 @@ async function poll(signal) {
     const previous = item(id)
     const relevant = (data, key) => JSON.stringify((data[key] || []).filter((r) => r.listingId === id))
     const quotesKey = next?.kind === 'demand' ? 'offers' : next?.kind === 'freight' ? 'quotes' : null
+    const people = new Set(
+      Array.from(modal.querySelectorAll('[data-act=user]'), (link) => Number(link.dataset.id)),
+    )
+    const visiblePeople = (state) => JSON.stringify(state.users.filter((u) => people.has(u.id)))
     const listingChanged =
       !next ||
+      visiblePeople(s) !== visiblePeople(data) ||
       (quotesKey &&
         (s.today !== data.today ||
           relevant(s, quotesKey) !== relevant(data, quotesKey) ||
@@ -937,7 +967,9 @@ async function poll(signal) {
     }
     return
   }
-  if (modal.open || document.querySelector('.pop:not([hidden])')) return
+  // Replacing a pressed button before pointerup cancels its click. The active
+  // action refreshes state on success; otherwise the next poll retries the read.
+  if (modal.open || document.querySelector('.pop:not([hidden]), .msg-compose button:active')) return
   const replyFocused = ticketPage() && document.activeElement.matches('[data-form=ticket-reply] textarea')
   if (!replyFocused && ui.page !== 'messages' && document.activeElement.matches('input,textarea,select'))
     return
@@ -949,7 +981,7 @@ async function poll(signal) {
 }
 async function bootstrap() {
   await refresh()
-  if (s.demo && !s.me && s.demoUsers.length) {
+  if (s.demo && !s.me && s.demoUsers.length && s.firstVisit) {
     await api('demo', { userId: s.demoUsers[0].id })
     await refresh()
   }
@@ -958,13 +990,14 @@ async function bootstrap() {
   matchMedia('(max-width:760px)').addEventListener('change', () => {
     if (ui.page === 'messages') render(true)
   })
-  polling = startPolling({ every: 5000, run: poll })
+  polling = startPolling({ localOnly: true, every: 5000, run: poll })
 }
 bootstrap().catch((e) => {
   main.innerHTML = empty('无法载入平台', e.message, '<a href="./" class="btn primary">刷新重试</a>')
   console.error(e)
 })
 
+window.addEventListener('tradeisle-demo-update', () => polling?.wake())
 const banner = document.querySelector('.demo-ribbon')
 if (banner && typeof ResizeObserver !== 'undefined') {
   new ResizeObserver(() => {

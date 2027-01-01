@@ -72,6 +72,8 @@ async function request(path, data, signal) {
       s.result = {}
       s.session = { demo: s.session.demo, initialized: true }
       clearFilters()
+      document.body.classList.remove('menu')
+      document.title = '贸屿运营后台'
       root.innerHTML = login(s.session)
     }
     throw Object.assign(Error(result.error || '请求失败'), { status: res.status })
@@ -312,11 +314,15 @@ async function handle(el) {
       await enter(await request('demo', { role: id }))
       break
     case 'logout':
+      await request('logout', {})
       ++sequence
       polling?.interrupt()
       foreground?.abort()
       s.session = { demo: true }
       s.result = {}
+      clearFilters()
+      document.title = '选择运营岗位 · 贸屿运营后台'
+      history.replaceState(null, '', location.pathname)
       await navigate()
       break
     case 'side':
@@ -595,7 +601,7 @@ async function check(signal) {
   }
   await load(false, true, signal)
 }
-polling = startPolling({
+polling = startPolling({ localOnly: true,
   every: 8000,
   run: check,
   onOffline: () => syncLabel('等待重连', 'error'),
@@ -605,6 +611,7 @@ polling = startPolling({
   },
 })
 
+window.addEventListener('tradeisle-demo-update', () => polling?.wake())
 const banner = document.querySelector('.demo-ribbon')
 if (banner && typeof ResizeObserver !== 'undefined') {
   new ResizeObserver(() => {

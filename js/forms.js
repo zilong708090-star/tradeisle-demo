@@ -176,7 +176,7 @@ export function quoteForm(l, prior = {}) {
 export function switcher() {
   return dialog(
     '切换体验账号',
-    `<p class="callout">以下均为虚构身份。切换账号可从买家、供应商或货代的视角查看同一笔业务，请勿录入真实信息。</p>
+    `<p class="callout">以下均为虚构身份。切换后，此浏览器中的其他前台页面也会切换账号。不同设备不共享演示数据。</p>
  <div class="demo-list">${s.demoUsers.map((u) => `<button class="user-line" data-act="demo" data-id="${u.id}">${avatar(u, 38)}<span><b>${esc(u.name)}</b><small>${esc(u.company)}</small></span><span class="pill">${esc(u.role)}</span>${u.id === s.me?.id ? icon('Check') : ''}</button>`).join('')}</div>`,
   )
 }

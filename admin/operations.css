@@ -120,7 +120,8 @@
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
-@media (max-width: 820px) {
+/* Keep tasks vertical until the dashboard itself becomes a single column. */
+@media (max-width: 760px) {
   .task-list:has(a:nth-child(5)) {
     grid-template-rows: auto;
     grid-template-columns: repeat(5, 1fr);

@@ -188,7 +188,8 @@ export function renderMessages(state, peerId, listingId, { esc, icon, avatar, ag
         ${topic ? `<input type="hidden" name="listingId" value="${topic.id}">` : ''}
         <div class="msg-phrases">${suggestions}</div>
         <textarea name="body" aria-label="消息内容" placeholder="输入消息…" maxlength="2000" rows="2" required data-draft="${key}" data-sent="${sentId}">${esc(draft)}</textarea>
-        <div class="msg-actions"><span>Enter 发送，Shift + Enter 换行</span>
+        <div class="msg-actions">
+          <small role="status" class="msg-limit"></small><span>Enter 发送，Shift + Enter 换行</span>
           <button class="btn primary" type="submit">${icon('Send', 16)}发送</button>
         </div>
       </form>`
@@ -203,9 +204,13 @@ document.addEventListener('click', (e) => {
   if (!phrase) return
   const textarea = phrase.form.elements.body
   const text = phrase.dataset.suggestion
-  if (textarea.value.length + text.length <= textarea.maxLength) {
-    textarea.setRangeText(text, textarea.selectionStart, textarea.selectionEnd, 'end')
+  const { selectionStart, selectionEnd } = textarea
+  const excess = textarea.value.length - (selectionEnd - selectionStart) + text.length - textarea.maxLength
+  if (excess <= 0) {
+    textarea.setRangeText(text, selectionStart, selectionEnd, 'end')
     textarea.dispatchEvent(new Event('input', { bubbles: true }))
+  } else {
+    phrase.form.querySelector('.msg-limit').textContent = '请再删减 ' + excess + ' 个字符后插入短语'
   }
   textarea.focus()
 })
@@ -213,6 +218,7 @@ document.addEventListener('click', (e) => {
 document.addEventListener('input', (e) => {
   const field = e.target
   if (field.matches('.msg-compose textarea')) {
+    field.form.querySelector('.msg-limit').textContent = ''
     const { draft, sent } = field.dataset
     if (field.value) drafts.set(draft, { value: field.value, sentId: Number(sent) })
     else drafts.delete(draft)

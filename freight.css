@@ -90,6 +90,14 @@
 .freight-entry .route {
   max-width: 100%;
 }
+.freight-entry > .pill.accepted {
+  flex-direction: column;
+  gap: 0;
+  color: #087462;
+}
+.freight-entry .shipment-status {
+  font-weight: 600;
+}
 @media (max-width: 600px) {
   .fee-details,
   .narrow .fee-details {

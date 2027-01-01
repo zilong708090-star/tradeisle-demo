@@ -43,7 +43,7 @@ export function profileCard(u) {
   const entries = active().filter((l) => l.authorId === u.id)
   return dialog(
     '商务名片',
-    `<div class="business">${avatar(u, 62)}<div><h2>${esc(u.name)}${verified(u)}</h2><p>${esc(u.company)} · ${esc(u.role)} ${esc(u.location)}</p></div>
+    `<div class="business" data-profile-id="${u.id}">${avatar(u, 62)}<div><h2>${esc(u.name)}${verified(u)}</h2><p>${esc(u.company)} · ${esc(u.role)} ${esc(u.location)}</p></div>
  ${s.me?.id === u.id ? button('switch', '切换身份', 'Users') : chat(u, null, '发私信')}</div>
  ${u.bio ? `<p class="prose">${esc(u.bio)}</p>` : ''}<hr><h3>公开发布 · ${entries.length}</h3>${entries.map(shortRow).join('') || empty('该用户暂无公开发布')}`,
   )

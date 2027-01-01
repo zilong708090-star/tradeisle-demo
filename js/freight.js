@@ -140,10 +140,11 @@ export function deskQuotes() {
   }
   const sentCard = (q) => {
     const l = item(q.listingId)
+    const stage = shippingStatus(q)
     return `<article ${clickable(l)} class="quote-index freight-entry">
-      <div>${route(l)}<p class="ellipsis">${esc(l.title)} · ${missing(q.scope)}${q.status === 'accepted' ? ' · ' + shippingStatus(q) : ''}</p></div>
+      <div>${route(l)}<p class="ellipsis">${esc(l.title)} · ${missing(q.scope)}</p></div>
       <div><b>${money(q.amount, q.currency, true)}</b><p>${q.transitDays} 天 · ${liveQuote(q) ? esc(q.validUntil) + ' 截止' : q.etd ? esc(q.etd) + ' 起运' : '未注明起运日'}</p></div>
-      <span class="pill ${expiry(q) ? 'fee-warning' : q.status}">${expiry(q) || status(q)}</span></article>`
+      <span class="pill ${expiry(q) ? 'fee-warning' : q.status}">${expiry(q) || status(q)}${stage ? `<span class="shipment-status">${stage}</span>` : ''}</span></article>`
   }
   const history = mine.filter((q) => !liveQuote(q) && q.status !== 'accepted')
   const current = mine.filter((q) => !history.includes(q))

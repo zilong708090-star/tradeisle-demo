@@ -60,7 +60,7 @@ export function offerForm(l, previous = {}) {
   return dialog(
     previous.id ? '重新报价' : '提交采购报价',
     `
-    <div class="summary"><b>${esc(l.title)}</b><p>采购 ${esc(l.quantity)} · ${esc(l.location || '目的地待确认')}${l.deadline ? ' · ' + l.deadline + ' 截止' : ''}</p>
+    <div class="summary offer-brief"><b>${esc(l.title)}</b><p>采购 ${esc(l.quantity)} · ${esc(l.location || '目的地待确认')}${l.deadline ? ' · ' + l.deadline + ' 截止' : ''}</p>
       ${previous.listingRevision && previous.listingRevision !== l.revision ? '<p>采购方已更新需求，请按最新要求核实所有报价条件。</p>' : ''}</div>
     <form class="form-grid" data-form="offer" data-id="${l.id}">
       <input type="hidden" name="listingRevision" value="${l.revision}">
@@ -88,7 +88,7 @@ export function confirmOffer(o, accept) {
     : '撤回后采购方无法选择这份报价。需求开放且未截止时可以重新报价。'
   return dialog(
     accept ? '选定意向供应商？' : '撤回采购报价？',
-    `<div class="summary">
+    `<div class="summary offer-brief">
       <h3>${esc(l.title)}</h3><p>${accept ? '供应商' : '采购方'}　${esc(company)}</p><strong>${rate(o)} · ${esc(o.incoterm)}</strong>
       <p>供货量 ${esc(o.quantity)} · 交期 ${o.leadDays} 天</p><p>报价有效至 ${o.validUntil}</p>
     </div><p class="prose">${warning}</p><div class="actions end">${button('detail', '取消', '', l.id)}

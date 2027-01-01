@@ -39,7 +39,16 @@ export function appealForm(l) {
   )
 }
 export function reviewHint(l) {
-  if (publicListing(l) || !own(l)) return ''
+  if (!own(l)) return ''
+  if (publicListing(l)) {
+    // Restoring a listing increments its revision. Later edits must not inherit this decision.
+    const restored = s.myAppeals?.find(
+      (x) => x.listingId === l.id && x.status === 'resolved' && x.revision + 1 === l.revision,
+    )
+    if (!restored) return ''
+    return `<div class="member-result approved">${icon('CircleCheck', 19)}
+      <div><strong>申诉通过，已恢复展示</strong><p class="member-reason">复核意见　${esc(restored.reason)}</p></div></div>`
+  }
   const [label, glyph, hint] = reviews[l.moderation]
   const a = s.myAppeals?.find((x) => x.listingId === l.id && x.revision === l.revision)
   const appeal =

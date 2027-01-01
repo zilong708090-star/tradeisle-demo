@@ -366,6 +366,14 @@
   color: var(--msg-secondary);
   font-size: 12px;
 }
+.msg-limit {
+  font-size: 12px;
+  color: #a33b22;
+}
+.msg-limit:empty,
+.msg-limit:not(:empty) + span {
+  display: none;
+}
 .msg-shell .msg-actions .btn {
   gap: 7px;
   min-width: 92px;

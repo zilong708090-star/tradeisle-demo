@@ -1,3 +1,6 @@
+.offer-brief {
+  overflow-wrap: anywhere;
+}
 .offer-info,
 .offer-terms,
 .offer-deadline {

@@ -148,7 +148,7 @@ export function login() {
     btn('demo', name, icons[index], 'btn' + (!index ? ' primary' : ''), key)).join('')
   return `<div class="login"><section class="login-art"><a class="brand" href="../"><img src="../assets/mark.svg" alt="">贸屿 TradeIsle</a><div><b>连接全球，发现外贸商机</b><p>供应 · 采购 · 物流 · 社区</p></div></section>
   <section class="access"><div><a class="to-site quiet" href="../">${i('ArrowLeft', 16)} 返回前台</a>
-  ${brand}<h1>选择运营岗位</h1><p class="hint">从不同岗位体验内容审核、业务跟进与平台管理。</p>
+  ${brand}<h1>选择运营岗位</h1><p class="hint">请用同一浏览器打开前台和后台。切换岗位会结束其他后台页面的原岗位会话，不影响前台会员身份。</p>
   <div class="demo-grid">${choices}</div><div class="demo-ribbon"><div class="demo-ribbon-inner"><span><strong>演示版</strong> · 数据只存在此浏览器，请勿填写真实资料</span><div><button type="button" data-pages-reset>重置演示</button></div></div></div></div></section></div>`
 }
 export function shell(s) {
